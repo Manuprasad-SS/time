@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>World Clock - UTC</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      text-align: center;
+      padding-top: 100px;
+    }
+    h1 {
+      font-size: 2em;
+      color: #333;
+    }
+    #utc-time {
+      font-size: 3em;
+      color: #0078D7;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Current UTC Time</h1>
+  <div id="utc-time">Loading...</div>
+
+  <script>
+    function updateUTCTime() {
+      const now = new Date();
+      const utcTime = now.toUTCString().split(' ')[4]; // Extract HH:MM:SS
+      document.getElementById('utc-time').textContent = utcTime;
+    }
+
+    setInterval(updateUTCTime, 1000);
+    updateUTCTime(); // Initial call
+  </script>
+</body>
+</html>
